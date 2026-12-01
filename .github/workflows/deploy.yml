@@ -36,6 +36,12 @@ jobs:
       - name: Install pipeline dependencies
         run: pip install -r pipeline/requirements.txt
 
+      - name: Test pipeline
+        working-directory: pipeline
+        run: |
+          pip install -r requirements-dev.txt
+          python -m pytest -q
+
       - name: Run threat data pipeline
         env:
           MAXMIND_ACCOUNT_ID: ${{ secrets.MAXMIND_ACCOUNT_ID }}
@@ -50,6 +56,10 @@ jobs:
 
       - name: Install frontend dependencies
         run: npm ci
+
+      # Runs after the pipeline so the schemas are checked against the fresh public/data files
+      - name: Test frontend
+        run: npm test
 
       - name: Build
         run: npm run build
