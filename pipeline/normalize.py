@@ -51,11 +51,11 @@ def _coerce_ts(raw: str | None, fallback: str) -> str:
     if not raw:
         return fallback
     raw = str(raw).strip()
-    if "T" in raw:
-        return raw if raw.endswith("Z") or "+" in raw else raw + "Z"
-    # ThreatFox format: "2024-01-15 10:30:00 UTC"
+    # ThreatFox format: "2024-01-15 10:30:00 UTC" (checked first: "UTC" contains a "T")
     if " UTC" in raw:
         return raw.replace(" UTC", "Z").replace(" ", "T", 1)
+    if "T" in raw:
+        return raw if raw.endswith("Z") or "+" in raw else raw + "Z"
     # Date-only: 2024-01-15
     if len(raw) == 10 and raw[4] == "-":
         return raw + "T00:00:00Z"
