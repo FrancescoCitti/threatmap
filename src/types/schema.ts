@@ -62,7 +62,7 @@ export const FeedStatusSchema = z.object({
 
 export const PipelineHealthSchema = z.object({
   generated_at: z.string(),
-  feeds: z.record(FeedStatusSchema),
+  feeds: z.record(z.string(), FeedStatusSchema),
 })
 
 export type ThreatEvent = z.infer<typeof ThreatEventSchema>
