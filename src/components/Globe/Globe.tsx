@@ -456,7 +456,7 @@ export function ThreatGlobe() {
               key={id}
               onClick={() => setViewMode(id)}
               title={`[${key}] ${label}`}
-              className={`px-3 py-1 text-[10px] font-mono tracking-widest border rounded-sm transition-all ${
+              className={`px-3 py-1 text-[10px] font-mono tracking-widest border rounded-xs transition-all ${
                 viewMode === id
                   ? 'bg-sky-500/20 border-sky-500/60 text-sky-400'
                   : 'bg-black/50 border-white/10 text-slate-600 hover:text-slate-300 hover:border-white/25'
@@ -469,7 +469,7 @@ export function ThreatGlobe() {
         </div>
 
         {/* Visual intensity slider */}
-        <div className="flex items-center gap-2 bg-black/40 backdrop-blur-sm px-3 py-1 rounded-sm border border-white/5">
+        <div className="flex items-center gap-2 bg-black/40 backdrop-blur-xs px-3 py-1 rounded-xs border border-white/5">
           <span className="text-[8px] text-slate-700 font-mono select-none">DIM</span>
           <input
             type="range" min="0.3" max="1.5" step="0.05"
