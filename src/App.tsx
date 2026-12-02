@@ -46,7 +46,7 @@ function EventDetail({ event: e }: { event: ThreatEvent }) {
   const [cveExpanded, setCveExpanded] = useState(false)
 
   return (
-    <div className="absolute bottom-10 left-4 w-72 max-h-[80vh] flex flex-col bg-[#0d0d0d]/95 backdrop-blur-sm border border-[#76b900]/25 rounded-none glow-green-sm">
+    <div className="absolute bottom-10 left-4 w-72 max-h-[80vh] flex flex-col bg-[#0d0d0d]/95 backdrop-blur-xs border border-[#76b900]/25 rounded-none glow-green-sm">
       <div className="flex items-center justify-between px-3 py-2 border-b border-[#76b900]/15 shrink-0">
         <span className="text-[10px] font-bold tracking-[0.2em] text-[#76b900] uppercase">
           Threat Detail
@@ -307,7 +307,7 @@ export default function App() {
       {/* Right sidebar */}
       <div
         className={`fixed md:absolute top-0 right-0 w-96 h-full md:h-[calc(100vh-2rem)]
-          bg-[#0d0d0d]/95 md:bg-[#0d0d0d]/90 backdrop-blur-sm border-l border-[#76b900]/15
+          bg-[#0d0d0d]/95 md:bg-[#0d0d0d]/90 backdrop-blur-xs border-l border-[#76b900]/15
           z-30 md:z-10 flex flex-col transition-transform duration-200 glow-green-sm
           ${sidebarOpen ? 'translate-x-0' : 'translate-x-full md:translate-x-0'}`}
       >
@@ -317,7 +317,7 @@ export default function App() {
       {/* Mobile sidebar toggle */}
       <button
         onClick={() => setSidebarOpen(!sidebarOpen)}
-        className="fixed bottom-14 right-4 md:hidden z-20 px-3 py-1.5 text-[10px] font-mono tracking-widest bg-[#0d0d0d]/90 border border-[#76b900]/40 text-[#76b900] backdrop-blur-sm"
+        className="fixed bottom-14 right-4 md:hidden z-20 px-3 py-1.5 text-[10px] font-mono tracking-widest bg-[#0d0d0d]/90 border border-[#76b900]/40 text-[#76b900] backdrop-blur-xs"
       >
         {sidebarOpen ? 'CLOSE' : 'INTEL'}
       </button>
@@ -326,7 +326,7 @@ export default function App() {
       {selectedEvent && <EventDetail key={selectedEvent.id} event={selectedEvent} />}
 
       {/* Bottom status bar */}
-      <div className="absolute bottom-0 left-0 right-0 h-8 bg-[#0d0d0d]/95 backdrop-blur-sm border-t border-[#76b900]/15 z-10">
+      <div className="absolute bottom-0 left-0 right-0 h-8 bg-[#0d0d0d]/95 backdrop-blur-xs border-t border-[#76b900]/15 z-10">
         <StatusBar />
       </div>
     </div>
